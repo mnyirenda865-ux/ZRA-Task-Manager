@@ -6,6 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - Wilgrajo Realtors | Zedflow Systems</title>
     <link rel="stylesheet" href="login.css">
+    <style>
+        .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+        .auth-tab { flex: 1; padding: 9px; border: 1.5px solid #cbd5e0; border-radius: 8px; background: #f8fafc; font-size: 12px; font-weight: 700; color: #4a5568; cursor: pointer; }
+        .auth-tab.active { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
+    </style>
 </head>
 
 <body>
@@ -32,18 +37,28 @@
             <h1>ZRA Task Manager</h1>
             <p class="subtitle">Conveyancing & Property Transfer Portal</p>
 
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabSignIn">SIGN IN</button>
+                <button type="button" class="auth-tab" id="tabSignUp">CREATE ACCOUNT</button>
+            </div>
+
             <form id="loginForm">
-                <div class="input-group">
-                    <label for="usernameInput">STAFF USERNAME</label>
-                    <input type="text" id="usernameInput" placeholder="Enter username" autocomplete="username" required>
+                <div class="input-group" id="nameGroup" style="display:none;">
+                    <label for="fullNameInput">FULL NAME</label>
+                    <input type="text" id="fullNameInput" placeholder="e.g. Matthew Nyirenda">
                 </div>
 
                 <div class="input-group">
-                    <label for="passwordInput">PASSKEY / PIN</label>
-                    <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="current-password" required>
+                    <label for="emailInput">WORK EMAIL</label>
+                    <input type="email" id="emailInput" placeholder="you@wilgrajorealtors.co.zm" autocomplete="email" required>
                 </div>
 
-                <button type="submit" class="btn-login">SIGN IN TO WORKSPACE</button>
+                <div class="input-group">
+                    <label for="passwordInput">PASSWORD (MIN 6 CHARACTERS)</label>
+                    <input type="password" id="passwordInput" placeholder="••••••••" minlength="6" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn-login" id="submitBtn">SIGN IN TO WORKSPACE</button>
             </form>
 
             <div class="login-footer">
@@ -54,46 +69,80 @@
 
     <script src="https://jsdelivr.net"></script>
     <script>
+        const SUPER_ADMIN_EMAIL = "zedflowsystems@gmail.com";
         const db = window.supabase.createClient(
             "https://supabase.co",
             "sb_publishable_G5AC9XEtyDw6dU6XIfWhfw_nlj-L6Sv"
         );
 
+        let authMode = "signin";
+        const tabSignIn = document.getElementById("tabSignIn");
+        const tabSignUp = document.getElementById("tabSignUp");
+        const nameGroup = document.getElementById("nameGroup");
+        const submitBtn = document.getElementById("submitBtn");
+
+        tabSignIn.addEventListener("click", () => {
+            authMode = "signin";
+            tabSignIn.classList.add("active");
+            tabSignUp.classList.remove("active");
+            nameGroup.style.display = "none";
+            submitBtn.textContent = "SIGN IN TO WORKSPACE";
+        });
+
+        tabSignUp.addEventListener("click", () => {
+            authMode = "signup";
+            tabSignUp.classList.add("active");
+            tabSignIn.classList.remove("active");
+            nameGroup.style.display = "block";
+            submitBtn.textContent = "CREATE ACCOUNT & ENTER";
+        });
+
         document.getElementById("loginForm").addEventListener("submit", async function (e) {
             e.preventDefault();
-            const btn = document.querySelector(".btn-login");
-            const username = document.getElementById("usernameInput").value.trim();
+            const email = document.getElementById("emailInput").value.trim().toLowerCase();
             const password = document.getElementById("passwordInput").value.trim();
+            const fullName = document.getElementById("fullNameInput").value.trim() || email.split("@");
 
-            btn.disabled = true;
-            btn.textContent = "VERIFYING CREDENTIALS...";
+            submitBtn.disabled = true;
+            submitBtn.textContent = authMode === "signup" ? "CREATING ACCOUNT..." : "SIGNING IN...";
 
             try {
-                const { data, error } = await db
-                    .from("staff_users")
-                    .select("*")
-                    .ilike("username", username);
+                if (authMode === "signup") {
+                    const assignedRole = (email === SUPER_ADMIN_EMAIL) ? "SUPER_ADMIN" : "VIEWER";
+                    const { data, error } = await db.auth.signUp({
+                        email,
+                        password,
+                        options: { data: { full_name: fullName, role: assignedRole } }
+                    });
+                    if (error) throw error;
 
-                if (error) throw error;
-                const user = Array.isArray(data) ? data.at(0) : null;
+                    await db.from("staff_users").upsert([{
+                        username: fullName,
+                        passkey: email,
+                        role: assignedRole,
+                        status: "ACTIVE"
+                    }], { onConflict: "username" });
 
-                if (!user || user.passkey !== password) {
-                    alert("Invalid Username or Passkey.");
-                    return;
+                    localStorage.setItem("zedflow_current_user", fullName);
+                    localStorage.setItem("zedflow_user_role", assignedRole);
+                    window.location.href = "index.html";
+                } else {
+                    const { data, error } = await db.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+
+                    const meta = data.user.user_metadata || {};
+                    const role = (email === SUPER_ADMIN_EMAIL) ? "SUPER_ADMIN" : (meta.role || "VIEWER");
+                    const displayName = meta.full_name || (email === SUPER_ADMIN_EMAIL ? "Matthew" : email.split("@"));
+
+                    localStorage.setItem("zedflow_current_user", displayName);
+                    localStorage.setItem("zedflow_user_role", role);
+                    window.location.href = "index.html";
                 }
-                if (user.status !== "ACTIVE") {
-                    alert("Account suspended. Contact Super Admin.");
-                    return;
-                }
-
-                localStorage.setItem("zedflow_current_user", user.username);
-                localStorage.setItem("zedflow_user_role", user.role);
-                window.location.href = "index.html";
             } catch (err) {
-                alert("Login error: " + err.message);
+                alert(err.message);
             } finally {
-                btn.disabled = false;
-                btn.textContent = "SIGN IN TO WORKSPACE";
+                submitBtn.disabled = false;
+                submitBtn.textContent = authMode === "signup" ? "CREATE ACCOUNT & ENTER" : "SIGN IN TO WORKSPACE";
             }
         });
     </script>
