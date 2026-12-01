@@ -52,6 +52,7 @@
         </section>
     </main>
 
+    <script src="https://jsdelivr.net"></script>
     <script src="supabase-config.js"></script>
     <script>
         document.getElementById("loginForm").addEventListener("submit", async function (e) {
@@ -64,8 +65,13 @@
             btn.textContent = "VERIFYING CREDENTIALS...";
 
             try {
-                const users = await supabaseFetch(`staff_users?username=ilike.${encodeURIComponent(username)}&select=*`);
-                const user = users[0];
+                const { data, error } = await db
+                    .from("staff_users")
+                    .select("*")
+                    .ilike("username", username);
+
+                if (error) throw error;
+                const user = Array.isArray(data) ? data.at(0) : null;
 
                 if (!user || user.passkey !== password) {
                     alert("Invalid Username or Passkey.");
