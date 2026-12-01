@@ -6,6 +6,11 @@
     <title>Zedflow - ZRA Task Manager</title>
     <link rel="stylesheet" href="style.css">
 </head>
+<script>
+    if (!localStorage.getItem("zedflow_current_user")) {
+        window.location.href = "login.html";
+    }
+</script>
 
 <body>
     <div class="container">
