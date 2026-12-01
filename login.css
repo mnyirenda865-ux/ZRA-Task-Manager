@@ -1,0 +1,234 @@
+:root {
+    --brand-green: #2e7d32;
+    --brand-green-dark: #1b5e20;
+    --brand-red: #c62828;
+    --bg-tint: #f2f6f2;
+    --text-dark: #1f2933;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: radial-gradient(circle at top, #ffffff 0%, var(--bg-tint) 100%);
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Ambient Vector Leaf Drift Background */
+.ambient-sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    animation: fadeSkyIn 1.2s ease forwards 1.5s;
+}
+
+.leaf {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    fill: rgba(46, 125, 50, 0.16);
+    animation: leafDrift linear infinite;
+}
+
+.leaf-1 { left: 8%; width: 22px; animation-duration: 15s; animation-delay: 0s; }
+.leaf-2 { left: 26%; width: 16px; fill: rgba(198, 40, 40, 0.12); animation-duration: 19s; animation-delay: 2s; }
+.leaf-3 { left: 54%; width: 26px; animation-duration: 17s; animation-delay: 1s; }
+.leaf-4 { left: 76%; width: 18px; animation-duration: 21s; animation-delay: 3s; }
+.leaf-5 { left: 90%; width: 20px; fill: rgba(46, 125, 50, 0.12); animation-duration: 16s; animation-delay: 4s; }
+
+@keyframes fadeSkyIn {
+    to { opacity: 1; }
+}
+
+@keyframes leafDrift {
+    0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    50% { transform: translateY(50vh) translateX(28px) rotate(160deg); }
+    85% { opacity: 1; }
+    100% {
+        transform: translateY(110vh) translateX(-18px) rotate(320deg);
+        opacity: 0;
+    }
+}
+.login-stage {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 410px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 1.8s Wind-Sweep Logo Reveal */
+.logo-reveal-box {
+    position: relative;
+    width: 240px;
+    height: 92px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo {
+    max-width: 210px;
+    max-height: 82px;
+    object-fit: contain;
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translateX(-10px) scale(0.96);
+    animation: windUncover 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.wind-gust {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.wind-line {
+    fill: none;
+    stroke: var(--brand-green);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    opacity: 0;
+    animation: windSweep 1.6s ease-out forwards;
+}
+
+.w2 { stroke: rgba(46, 125, 50, 0.45); animation-delay: 0.12s; }
+.w3 { stroke: rgba(198, 40, 40, 0.35); animation-delay: 0.22s; }
+
+@keyframes windUncover {
+    0% { clip-path: inset(0 100% 0 0); opacity: 0; transform: translateX(-10px) scale(0.96); }
+    100% { clip-path: inset(0 0% 0 0); opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes windSweep {
+    0% { stroke-dashoffset: 220; opacity: 0; }
+    35% { opacity: 0.85; }
+    100% { stroke-dashoffset: -220; opacity: 0; }
+}
+
+/* Glass-White Login Card */
+.login-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    padding: 28px 26px 24px 26px;
+    box-shadow: 0 12px 32px rgba(27, 94, 32, 0.12);
+    border: 1px solid rgba(46, 125, 50, 0.14);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(22px);
+    animation: cardRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards 1.35s;
+}
+
+@keyframes cardRise {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card-accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--brand-green) 70%, var(--brand-red) 100%);
+}
+
+.login-card h1 {
+    font-size: 21px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #5f6c7b;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #4a5568;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--brand-green);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.btn-login {
+    width: 100%;
+    margin-top: 6px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--brand-green);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-login:hover {
+    background-color: var(--brand-green-dark);
+}
+
+.btn-login:active {
+    transform: scale(0.99);
+}
+
+.login-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #edf2f7;
+    text-align: center;
+    font-size: 11px;
+    color: #718096;
+}

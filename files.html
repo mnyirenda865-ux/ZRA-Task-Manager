@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Files - Wilgrajo Realtors</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="files.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Dashboard</a>
+            <img src="logo.png" alt="Company Logo">
+            <div class="user-area">
+                👤 Matthew
+            </div>
+        </header>
+
+        <main>
+            <div class="files-top-bar">
+                <div>
+                    <h2 class="page-title">Property Files & PDF Vault</h2>
+                    <p class="page-subtitle">Click any <strong>Deed / Property Number</strong> below to open its 3-stage PDF folder.</p>
+                </div>
+
+                <div class="files-controls">
+                    <input type="text" id="quickFilterInput" placeholder="Filter by Deed #, Seller, or Buyer...">
+                    <button type="button" class="btn-preview-ui" id="previewLayoutBtn">Preview Folder UI</button>
+                </div>
+            </div>
+
+            <!-- Master Deed / Property Register Card -->
+            <section class="files-card">
+                <div id="filesTableContainer">
+                    <div class="empty-sheet-state">
+                        <p><strong>Sheet Connection Pending:</strong> Live property folders will populate here once your dummy Google Sheet endpoint is linked in <code>files.js</code>.</p>
+                        <p class="hint-text">Click <strong>"Preview Folder UI"</strong> above to inspect how clicking a Deed Number opens its PDF folder.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal: 3-Stage PDF Folder Viewer (Opens when a Deed Number is clicked) -->
+    <div class="folder-modal-overlay" id="folderModalOverlay">
+        <div class="folder-modal">
+            <div class="folder-modal-header">
+                <div>
+                    <span class="folder-tag"> PROPERTY PDF FOLDER</span>
+                    <h3 id="modalDeedTitle">Deed Number</h3>
+                    <p id="modalPartiesText">Seller vs Buyer</p>
+                </div>
+                <button type="button" class="close-modal-btn" id="closeFolderModal">✕</button>
+            </div>
+
+            <!-- Metadata Strip: Invoice #, Case #, PTT Type, Current Stage -->
+            <div class="folder-meta-strip" id="folderMetaStrip"></div>
+
+            <!-- 3-Stage Document Checklist & PDF Links -->
+            <div class="folder-stages-grid" id="folderStagesGrid"></div>
+        </div>
+    </div>
+
+    <script src="files.js"></script>
+</body>
+
+</html>

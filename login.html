@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Wilgrajo Realtors | Zedflow Systems</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <!-- Ambient Vector Leaf Drift Background (Pure SVG, < 3KB) -->
+    <div class="ambient-sky" aria-hidden="true">
+        <svg class="leaf leaf-1" viewBox="0 0 40 40"><path d="M5 35 C5 12, 22 5, 36 4 C35 18, 28 35, 5 35 Z" /></svg>
+        <svg class="leaf leaf-2" viewBox="0 0 40 40"><path d="M5 35 C5 12, 22 5, 36 4 C35 18, 28 35, 5 35 Z" /></svg>
+        <svg class="leaf leaf-3" viewBox="0 0 40 40"><path d="M5 35 C5 12, 22 5, 36 4 C35 18, 28 35, 5 35 Z" /></svg>
+        <svg class="leaf leaf-4" viewBox="0 0 40 40"><path d="M5 35 C5 12, 22 5, 36 4 C35 18, 28 35, 5 35 Z" /></svg>
+        <svg class="leaf leaf-5" viewBox="0 0 40 40"><path d="M5 35 C5 12, 22 5, 36 4 C35 18, 28 35, 5 35 Z" /></svg>
+    </div>
+
+    <main class="login-stage">
+        <!-- 1.8s Wind-Sweep Logo Reveal -->
+        <div class="logo-reveal-box">
+            <img src="logo.png" alt="Wilgrajo Realtors" class="brand-logo">
+            <svg class="wind-gust" viewBox="0 0 320 90" aria-hidden="true">
+                <path class="wind-line w1" d="M-20,30 Q90,10 190,32 T340,25" />
+                <path class="wind-line w2" d="M-30,52 Q110,72 210,48 T350,55" />
+                <path class="wind-line w3" d="M-10,70 Q80,55 180,72 T330,66" />
+            </svg>
+        </div>
+
+        <!-- Login Card (Glides up as wind settles) -->
+        <section class="login-card">
+            <div class="card-accent-bar"></div>
+            <h1>ZRA Task Manager</h1>
+            <p class="subtitle">Conveyancing & Property Transfer Portal</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="usernameInput">STAFF USERNAME</label>
+                    <input type="text" id="usernameInput" placeholder="e.g. Matthew" autocomplete="username" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="passwordInput">PASSKEY / PIN</label>
+                    <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" class="btn-login">SIGN IN TO WORKSPACE</button>
+            </form>
+
+            <div class="login-footer">
+                <span>Protected Workspace • Zedflow Systems</span>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,322 @@
+/* Header alignment matching check-status.html */
+header {
+    justify-content: space-between;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--brand-green);
+    background-color: #ffffff;
+    border: 1.5px solid var(--brand-green);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    z-index: 2;
+}
+
+.back-link:hover {
+    background-color: var(--brand-green);
+    color: #ffffff;
+}
+
+/* Top Bar */
+.files-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin: 20px 0 16px 0;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0 0 4px 0;
+}
+
+.page-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #718096;
+}
+
+.files-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.files-controls input {
+    height: 40px;
+    width: 260px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+
+.files-controls input:focus {
+    border-color: var(--brand-green);
+}
+
+button.btn-preview-ui {
+    height: 40px;
+    padding: 0 16px;
+    background-color: var(--brand-red);
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+}
+
+button.btn-preview-ui:hover {
+    background-color: var(--brand-red-dark);
+    transform: none;
+}
+
+/* Main Files Register Card */
+.files-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border-top: 4px solid var(--brand-green);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.empty-sheet-state {
+    text-align: center;
+    padding: 36px 20px;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.empty-sheet-state .hint-text {
+    font-size: 13px;
+    color: #718096;
+    margin-top: 8px;
+}
+
+/* Register Table */
+.deed-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.deed-table th {
+    background-color: var(--brand-green);
+    color: #ffffff;
+    text-align: left;
+    padding: 12px 14px;
+}
+
+.deed-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+.deed-table tr:hover {
+    background-color: #f9fbf9;
+}
+
+/* Clickable Deed Number Link */
+.deed-link {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    color: var(--brand-green);
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.deed-link:hover {
+    color: var(--brand-red);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Progress Bar */
+.progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-bar-bg {
+    width: 70px;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: var(--brand-green);
+}
+
+/* PDF Folder Modal */
+.folder-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.folder-modal-overlay.open {
+    display: flex;
+}
+
+.folder-modal {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    border-top: 6px solid var(--brand-green);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    padding: 24px;
+}
+
+.folder-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 16px;
+}
+
+.folder-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-green);
+    background-color: #e8f5e9;
+    padding: 4px 10px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+}
+
+.folder-modal-header h3 {
+    margin: 0 0 4px 0;
+    font-size: 20px;
+    color: var(--text-dark);
+}
+
+.folder-modal-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #718096;
+}
+
+button.close-modal-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #edf2f7;
+    color: #4a5568;
+    font-size: 16px;
+    box-shadow: none;
+}
+
+button.close-modal-btn:hover {
+    background-color: var(--brand-red);
+    color: #ffffff;
+    transform: none;
+}
+
+/* Metadata Strip (Case #, Invoice #, PTT Category) */
+.folder-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    background-color: #f8faf8;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 12px;
+}
+
+.meta-item span {
+    display: block;
+    color: #718096;
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.meta-item strong {
+    color: var(--text-dark);
+    font-size: 13px;
+}
+
+/* 3-Stage Columns inside Folder Modal */
+.folder-stages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stage-column {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.stage-column h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--brand-green);
+    border-bottom: 2px solid #e8f5e9;
+    padding-bottom: 8px;
+}
+
+.doc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #edf2f7;
+    font-size: 12px;
+}
+
+.doc-item:last-child {
+    border-bottom: none;
+}
+
+.doc-pdf-link {
+    color: var(--brand-red);
+    font-weight: 700;
+    text-decoration: none;
+    background-color: #fff5f5;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid #fed7d7;
+}
+
+.doc-pdf-link:hover {
+    background-color: var(--brand-red);
+    color: #ffffff;
+}
+
+.doc-pending {
+    color: #a0aec0;
+    font-style: italic;
+    font-size: 11px;
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Check Status - Wilgrajo Realtors</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="check-status.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Dashboard</a>
+            <img src="logo.png" alt="Company Logo">
+            <div class="user-area">
+                👤 Matthew
+            </div>
+        </header>
+
+        <main>
+            <h2 class="page-title">Search Property File</h2>
+
+            <section class="search-card">
+                <div class="search-card-header">
+                    <h3>PROPERTY SEARCH FILTERS :</h3>
+                    <p>Search for a specific property file using the filters provided below.</p>
+                </div>
+
+                <div class="search-card-body">
+                    <div class="filter-grid">
+                        <input type="text" id="filterPropNum" placeholder="PROPERTY NUMBER">
+                        <input type="text" id="filterSeller" placeholder="SELLER">
+                        <input type="text" id="filterBuyer" placeholder="BUYER">
+                        <select id="filterStatus">
+                            <option value="">STAGE / STATUS</option>
+                            <option value="New File">New File</option>
+                            <option value="Contract of sale">Contract of sale (file opened)</option>
+                            <option value="Purchase price paid">Purchase price paid</option>
+                            <option value="Application for consent">Application for consent</option>
+                            <option value="Consent Approved">Consent Approved</option>
+                            <option value="Application for PTT">Application for PTT</option>
+                            <option value="Property assessed">Property assessed</option>
+                            <option value="PRN & Subsequent payment">PRN & Subsequent payment</option>
+                            <option value="PTTCC Issued">PTTCC Issued</option>
+                            <option value="Deed of Assignment">Deed of Assignment</option>
+                            <option value="Certificate of Title issued">Certificate of Title issued</option>
+                            <option value="File Closed">File Closed</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn-search-primary" id="searchPropertyBtn">SEARCH PROPERTY</button>
+                    <button type="button" class="btn-search-clear" id="clearSearchBtn">CLEAR SEARCH FORM</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-card" id="resultsSection" style="display: none;">
+                <div id="searchResults"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="check-status.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zedflow - ZRA Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <img src="logo.png" alt="Company Logo">
+            <div class="user-area">
+                👤 Matthew
+            </div>
+        </header>
+
+        <main>
+            <!-- FIFA Career Mode Style Live Slide Banner -->
+            <section class="overview-carousel" id="overviewCarousel" title="Click to open full read-only Dashboard">
+                <div class="carousel-top-bar">
+                    <span class="live-indicator"><span class="pulse-dot"></span> LIVE TASK OVERVIEW</span>
+                    <span class="click-hint">Click anywhere for full dashboard ↗</span>
+                </div>
+
+                <!-- Slide 1 -->
+                <div class="overview-slide active" data-slide="0">
+                    <h4>Stage 1: Initial & Consent Pipeline</h4>
+                    <div class="slide-stats-row">
+                        <div class="stat-box"><span>New File</span><strong data-stage="New File">—</strong></div>
+                        <div class="stat-box"><span>Contract of Sale</span><strong data-stage="Contract of sale(file opened )">—</strong></div>
+                        <div class="stat-box"><span>Purchase Price Paid</span><strong data-stage="Purchase price paid">—</strong></div>
+                        <div class="stat-box"><span>App. for Consent</span><strong data-stage="Application for consent">—</strong></div>
+                        <div class="stat-box"><span>Consent Approved</span><strong data-stage="Consent Approved">—</strong></div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="overview-slide" data-slide="1">
+                    <h4>Stage 2: PTT & ZRA Assessment Pipeline</h4>
+                    <div class="slide-stats-row">
+                        <div class="stat-box"><span>Application for PTT</span><strong data-stage="Application for PTT">—</strong></div>
+                        <div class="stat-box"><span>Property Assessed</span><strong data-stage="Property assessed">—</strong></div>
+                        <div class="stat-box"><span>PRN & Payment</span><strong data-stage="PRN & Subsequent payment">—</strong></div>
+                        <div class="stat-box"><span>PTTCC Issued</span><strong data-stage="PTTCC Issued">—</strong></div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="overview-slide" data-slide="2">
+                    <h4>Stage 3: Deed & Title Completion</h4>
+                    <div class="slide-stats-row">
+                        <div class="stat-box"><span>Deed of Assignment</span><strong data-stage="Deed of Assignment">—</strong></div>
+                        <div class="stat-box"><span>Certificate of Title</span><strong data-stage="Certificate of Title issued">—</strong></div>
+                        <div class="stat-box"><span>File Closed</span><strong data-stage="File Closed">—</strong></div>
+                    </div>
+                </div>
+
+                <!-- Slide Controls & Dots -->
+                <div class="carousel-footer" id="carouselControls">
+                    <div class="carousel-dots">
+                        <span class="dot active" data-target="0"></span>
+                        <span class="dot" data-target="1"></span>
+                        <span class="dot" data-target="2"></span>
+                    </div>
+                    <div class="carousel-arrows">
+                        <button type="button" class="slide-arrow" id="prevSlideBtn">‹</button>
+                        <button type="button" class="slide-arrow" id="nextSlideBtn">›</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button class="action-button" onclick="window.location.href='check-status.html'">Check Status</button>
+                <button class="action-button" onclick="window.location.href='files.html'">View Files</button>
+            </div>
+
+            <div class="property-row">
+                <div class="dropdown">
+                    <button class="property-button dropdown-toggle" id="newPropertyBtn">
+                        Portals ▾
+                    </button>
+                    <div class="dropdown-menu" id="newPropertyMenu">
+                        <a href="https://zamportal.gov.zm" target="_blank" rel="noopener">ZamPortal</a>
+                        <a href="https://zra.org.zm" target="_blank" rel="noopener">ZRA Login</a>
+                        <a href="https://zra.org.zm" target="_blank" rel="noopener">ZRA TPIN Search</a>
+                    </div>
+                </div>
+
+                <button class="property-button" onclick="window.location.href='ammendments.html'">Ammendments</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

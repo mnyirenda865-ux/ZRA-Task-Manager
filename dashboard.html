@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Task Overview Dashboard - Wilgrajo Realtors</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Chart.js CDN for rendering the live Task Overview chart once Sheet connects -->
+    <script src="https://jsdelivr.net"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Home</a>
+            <img src="logo.png" alt="Company Logo">
+            <div class="user-area">
+                👤 Matthew
+            </div>
+        </header>
+
+        <main>
+            <div class="dash-top-bar">
+                <div>
+                    <h2 class="page-title">Task Overview Dashboard <span class="readonly-badge">🔒 READ-ONLY LIVE VIEW</span></h2>
+                    <p class="page-subtitle">Mirrors live stage counts directly from the Google Sheet without exposing raw cells for editing.</p>
+                </div>
+
+                <button type="button" class="btn-refresh-dash" id="refreshDashBtn">↻ Refresh Live Data</button>
+            </div>
+
+            <!-- Two-Column Layout matching your Google Sheet Task Overview -->
+            <div class="dashboard-grid">
+                <!-- Left Column: Exact Stage & Count Breakdown Table -->
+                <section class="dash-card">
+                    <div class="dash-card-header">
+                        <h3>STAGE BREAKDOWN</h3>
+                        <span class="total-pill">Total Files: <strong id="totalFilesCount">—</strong></span>
+                    </div>
+
+                    <table class="stage-table">
+                        <thead>
+                            <tr>
+                                <th>STAGE</th>
+                                <th style="text-align: right;">COUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stageTableBody">
+                            <tr><td>New File</td><td class="count-cell" data-stage="New File">—</td></tr>
+                            <tr><td>Contract of sale(file opened )</td><td class="count-cell" data-stage="Contract of sale(file opened )">—</td></tr>
+                            <tr><td>Purchase price paid</td><td class="count-cell" data-stage="Purchase price paid">—</td></tr>
+                            <tr><td>Application for consent</td><td class="count-cell" data-stage="Application for consent">—</td></tr>
+                            <tr><td>Consent Approved</td><td class="count-cell" data-stage="Consent Approved">—</td></tr>
+                            <tr><td>Application for PTT</td><td class="count-cell" data-stage="Application for PTT">—</td></tr>
+                            <tr><td>Property assessed</td><td class="count-cell" data-stage="Property assessed">—</td></tr>
+                            <tr><td>PRN & Subsequent payment</td><td class="count-cell" data-stage="PRN & Subsequent payment">—</td></tr>
+                            <tr><td>PTTCC Issued</td><td class="count-cell" data-stage="PTTCC Issued">—</td></tr>
+                            <tr><td>Deed of Assignment</td><td class="count-cell" data-stage="Deed of Assignment">—</td></tr>
+                            <tr><td>Certificate of Title issued</td><td class="count-cell" data-stage="Certificate of Title issued">—</td></tr>
+                            <tr><td>File Closed</td><td class="count-cell" data-stage="File Closed">—</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Right Column: Live Task Overview Visual Chart -->
+                <section class="dash-card chart-card">
+                    <div class="dash-card-header">
+                        <h3>TASK OVERVIEW CHART</h3>
+                        <span class="sync-status" id="dashSyncStatus">Waiting for Sheet connection</span>
+                    </div>
+
+                    <div class="chart-wrapper" id="chartWrapper">
+                        <div class="chart-empty-notice" id="chartEmptyNotice">
+                            <p><strong>No Live Sheet Connected Yet</strong></p>
+                            <span>The Task Overview chart will render automatically once your dummy/live Google Sheet endpoint is linked in <code>dashboard.js</code>.</span>
+                        </div>
+                        <canvas id="taskOverviewChart" style="display: none;"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ammendments Form - Wilgrajo Realtors</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ammendments.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="back-link">← Dashboard</a>
+            <img src="logo.png" alt="Company Logo">
+            <div class="user-area">👤 Matthew</div>
+        </header>
+        <main class="forms-wrapper">
+            <div class="gform-card gform-title-card">
+                <h1>ZRA Task Manager — Property & Ammendments</h1>
+                <p>Submit property registrations, stage updates, reference numbers, and PDF documents.</p>
+                <div class="required-note">* Indicates required question</div>
+            </div>
+            <form id="amendmentForm">
+                <div class="gform-card">
+                    <label class="gform-question">What would you like to do? <span class="req">*</span></label>
+                    <div class="gform-radio-list">
+                        <label class="gform-option"><input type="radio" name="actionMode" value="update" checked><span>Update existing property file</span></label>
+                        <label class="gform-option"><input type="radio" name="actionMode" value="new"><span>Register new property file</span></label>
+                    </div>
+                </div>
+                <div class="gform-card" id="existingDeedCard">
+                    <label class="gform-question" for="selectDeedNum">Select Property / Deed Number <span class="req">*</span></label>
+                    <select class="gform-select" id="selectDeedNum"><option value="">Loading properties...</option></select>
+                </div>
+                <div class="gform-card" id="newDeedCard" style="display:none;">
+                    <label class="gform-question" for="inputDeedNum">New Property / Deed Number <span class="req">*</span></label>
+                    <input type="text" class="gform-underline-input" id="inputDeedNum" placeholder="e.g. F/50a/A/1/A1/9">
+                </div>
+                <div class="gform-card">
+                    <label class="gform-question" for="inputSeller">Seller Name <span class="req">*</span></label>
+                    <input type="text" class="gform-underline-input" id="inputSeller" placeholder="Your answer">
+                    <div style="margin-top:20px;">
+                        <label class="gform-question" for="inputBuyer">Buyer Name <span class="req">*</span></label>
+                        <input type="text" class="gform-underline-input" id="inputBuyer" placeholder="Your answer">
+                    </div>
+                </div>
+                <div class="gform-card">
+                    <label class="gform-question" for="stageSelect">Conveyancing Status <span class="req">*</span></label>
+                    <select class="gform-select" id="stageSelect" required>
+                        <option value="">Choose</option>
+                        <optgroup label="Stage 1: Consent">
+                            <option value="New File">New File (5%)</option>
+                            <option value="Contract of sale(file opened )">Contract of sale — file opened (15%)</option>
+                            <option value="Purchase price paid">Purchase price paid (25%)</option>
+                            <option value="Application for consent">Consent — Application submitted (35%)</option>
+                            <option value="Consent Approved">Consent Approved (45%)</option>
+                        </optgroup>
+                        <optgroup label="Stage 2: PTT (ZRA)">
+                            <option value="Application for PTT">Application for PTT (50%)</option>
+                            <option value="Property assessed">Property assessed (55%)</option>
+                            <option value="PRN & Subsequent payment">PRN & Subsequent payment (65%)</option>
+                            <option value="PTTCC Issued">PTTCC Issued (75%)</option>
+                        </optgroup>
+                        <optgroup label="Final Stage: Deed & Title">
+                            <option value="Deed of Assignment">Deed Drawn Up / Assignment (85%)</option>
+                            <option value="Certificate of Title issued">Certificate of Title issued (90%)</option>
+                            <option value="File Closed">File Closed (100%)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="gform-card">
+                    <label class="gform-question" for="groundRentInvoice">Ground Rent Invoice #</label>
+                    <input type="text" class="gform-underline-input" id="groundRentInvoice" placeholder="Your answer">
+                    <div style="margin-top:18px;"><label class="gform-question" for="consentCaseNum">Consent Case Number</label><input type="text" class="gform-underline-input" id="consentCaseNum" placeholder="e.g. MLNR-11404560/1-2026"></div>
+                    <div style="margin-top:18px;"><label class="gform-question" for="pttCategory">Stage 2: PTT Category</label><select class="gform-select" id="pttCategory"><option value="">Choose</option><option value="Exemption">Exemption</option><option value="Paid one">Paid one</option><option value="Commercial (VAT 8%)">Commercial (VAT 8%)</option><option value="Domestic">Domestic</option></select></div>
+                    <div style="margin-top:18px;"><label class="gform-question" for="deedType">Final Stage: Deed / Instrument Type</label><select class="gform-select" id="deedType"><option value="">Choose</option><option value="Deed of Assignment">Deed of Assignment</option><option value="Deed of Gift">Deed of Gift</option><option value="Deed of Mortgage">Deed of Mortgage</option><option value="Deed of Rectifying">Deed of Rectifying</option><option value="Other">Other</option></select></div>
+                </div>
+                <div class="gform-card">
+                    <label class="gform-question">Common Mistakes / Amendment Flags</label>
+                    <div class="gform-radio-list">
+                        <label class="gform-option"><input type="checkbox" name="mistakeFlag" value="NRC Issue"><span>NRC / Residence Permit issue</span></label>
+                        <label class="gform-option"><input type="checkbox" name="mistakeFlag" value="Wrong Signature"><span>Wrong signature</span></label>
+                        <label class="gform-option"><input type="checkbox" name="mistakeFlag" value="Wrong Spelling"><span>Wrong spelling</span></label>
+                        <label class="gform-option"><input type="checkbox" name="mistakeFlag" value="Missing Company/ZDA/Trust Docs"><span>Missing Company / ZDA / Trust docs</span></label>
+                    </div>
+                    <div style="margin-top:20px;">
+                        <label class="gform-question" for="amendmentComments">Comments / Amendment Notes</label>
+                        <input type="text" class="gform-underline-input" id="amendmentComments" placeholder="Your answer">
+                    </div>
+                </div>
+                <div class="gform-card">
+                    <label class="gform-question" for="docTypeSelect">Upload Property Documents (PDF — 2+ triggers OCR Check)</label>
+                    <select class="gform-select" id="docTypeSelect" style="margin-bottom:14px;">
+                        <option value="">Select Document Slot...</option>
+                        <optgroup label="Stage 1: Consent">
+                            <option value="Certificate of Title">Certificate of Title (Seller)</option>
+                            <option value="Certified Color NRC / Permit">Certified Color NRC / Residence Permit</option>
+                            <option value="Signed Contract of Sale">Signed Contract of Sale</option>
+                            <option value="Company / ZDA / Trust Docs">Company / ZDA / Trust Docs</option>
+                            <option value="Consent Certificate">Consent Certificate</option>
+                        </optgroup>
+                        <optgroup label="Stage 2: PTT">
+                            <option value="ZRA Registration & TPIN">ZRA Registration & TPIN</option>
+                            <option value="Property Assessment & PRN">Property Assessment & PRN</option>
+                            <option value="PTTCC Issued">PTTCC Issued</option>
+                        </optgroup>
+                        <optgroup label="Final Stage: Deed & Title">
+                            <option value="Drafted Deed of Assignment">Drafted Deed Document</option>
+                            <option value="Final Certificate of Title">Final Certificate of Title</option>
+                        </optgroup>
+                    </select>
+                    <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" multiple>
+                    <div id="ocrAlertBox" class="gform-file-status" style="display:none;"></div>
+                </div>
+                <div class="gform-footer-bar">
+                    <button type="submit" class="gform-submit-btn" id="submitSheetBtn">Submit</button>
+                    <button type="button" class="gform-clear-btn" id="resetAmendFormBtn">Clear form</button>
+                </div>
+                <div class="gform-feedback-card" id="syncFeedback" style="display:none;"></div>
+            </form>
+        </main>
+    </div>
+    <script src="https://cloudflare.com"></script>
+    <script src="https://jsdelivr.net"></script>
+    <script src="ammendments.js"></script>
+</body>
+</html>
