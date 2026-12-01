@@ -9,7 +9,6 @@
 </head>
 
 <body>
-    <!-- Ambient Vector Leaf Drift Background (Pure SVG, < 3KB) -->
     <div class="ambient-sky" aria-hidden="true">
         <svg class="leaf leaf-1" viewBox="0 0 40 40"><path d="M5 35 C5 12, 22 5, 36 4 C35 18, 28 35, 5 35 Z" /></svg>
         <svg class="leaf leaf-2" viewBox="0 0 40 40"><path d="M5 35 C5 12, 22 5, 36 4 C35 18, 28 35, 5 35 Z" /></svg>
@@ -19,7 +18,6 @@
     </div>
 
     <main class="login-stage">
-        <!-- 1.8s Wind-Sweep Logo Reveal -->
         <div class="logo-reveal-box">
             <img src="logo.png" alt="Wilgrajo Realtors" class="brand-logo">
             <svg class="wind-gust" viewBox="0 0 320 90" aria-hidden="true">
@@ -29,7 +27,6 @@
             </svg>
         </div>
 
-        <!-- Login Card (Glides up as wind settles) -->
         <section class="login-card">
             <div class="card-accent-bar"></div>
             <h1>ZRA Task Manager</h1>
@@ -54,15 +51,9 @@
             </div>
         </section>
     </main>
-            <div class="login-footer">
-                <span>Protected Workspace • Zedflow Systems</span>
-            </div>
-        </section>
-    </main>
 
-       <script>
-        const SHEET_API_URL = "https://google.com";
-
+       <script src="supabase-config.js"></script>
+    <script>
         document.getElementById("loginForm").addEventListener("submit", async function (e) {
             e.preventDefault();
             const btn = document.querySelector(".btn-login");
@@ -73,21 +64,23 @@
             btn.textContent = "VERIFYING CREDENTIALS...";
 
             try {
-                const res = await fetch(SHEET_API_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "login", username, password })
-                });
-                const data = await res.json();
+                const users = await supabaseFetch(`staff_users?username=ilike.${encodeURIComponent(username)}&select=*`);
+                const user = users[0];
 
-                if (data.status === "success") {
-                    localStorage.setItem("zedflow_current_user", data.username);
-                    localStorage.setItem("zedflow_user_role", data.role);
-                    window.location.href = "index.html";
-                } else {
-                    alert(data.message || "Invalid Username or Passkey.");
+                if (!user || user.passkey !== password) {
+                    alert("Invalid Username or Passkey.");
+                    return;
                 }
+                if (user.status !== "ACTIVE") {
+                    alert("Account suspended. Contact Super Admin.");
+                    return;
+                }
+
+                localStorage.setItem("zedflow_current_user", user.username);
+                localStorage.setItem("zedflow_user_role", user.role);
+                window.location.href = "index.html";
             } catch (err) {
-                alert("Connection error: " + err.message);
+                alert("Login error: " + err.message);
             } finally {
                 btn.disabled = false;
                 btn.textContent = "SIGN IN TO WORKSPACE";
@@ -95,11 +88,4 @@
         });
     </script>
 </body>
-
-</body>
-
-</html>
-
-</body>
-
 </html>
