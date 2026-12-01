@@ -54,6 +54,24 @@
             </div>
         </section>
     </main>
+            <div class="login-footer">
+                <span>Protected Workspace • Zedflow Systems</span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const staffName = document.getElementById("usernameInput").value.trim() || "Matthew";
+            localStorage.setItem("zedflow_current_user", staffName);
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+
+</html>
+
 </body>
 
 </html>

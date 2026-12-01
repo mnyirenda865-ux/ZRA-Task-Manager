@@ -77,15 +77,26 @@ body {
 }
 
 /* 1.8s Wind-Sweep Logo Reveal */
-.logo-reveal-box {
+..logo-reveal-box {
     position: relative;
-    width: 240px;
-    height: 92px;
+    width: 300px;
+    height: 130px;
     margin-bottom: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
+
+.brand-logo {
+    max-width: 270px;
+    max-height: 120px;
+    object-fit: contain;
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transform: translateX(-10px) scale(0.96);
+    animation: windUncover 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 
 .brand-logo {
     max-width: 210px;
