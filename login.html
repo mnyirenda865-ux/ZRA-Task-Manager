@@ -53,8 +53,12 @@
     </main>
 
     <script src="https://jsdelivr.net"></script>
-    <script src="supabase-config.js"></script>
     <script>
+        const db = window.supabase.createClient(
+            "https://supabase.co",
+            "sb_publishable_G5AC9XEtyDw6dU6XIfWhfw_nlj-L6Sv"
+        );
+
         document.getElementById("loginForm").addEventListener("submit", async function (e) {
             e.preventDefault();
             const btn = document.querySelector(".btn-login");
