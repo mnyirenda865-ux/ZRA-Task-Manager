@@ -65,7 +65,7 @@
 
             try {
                 const users = await supabaseFetch(`staff_users?username=ilike.${encodeURIComponent(username)}&select=*`);
-                const user = users[0];
+const user = users[0];
 
                 if (!user || user.passkey !== password) {
                     alert("Invalid Username or Passkey.");
