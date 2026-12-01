@@ -60,14 +60,42 @@
         </section>
     </main>
 
-    <script>
-        document.getElementById("loginForm").addEventListener("submit", function (e) {
+       <script>
+        const SHEET_API_URL = "https://google.com";
+
+        document.getElementById("loginForm").addEventListener("submit", async function (e) {
             e.preventDefault();
-            const staffName = document.getElementById("usernameInput").value.trim() || "Matthew";
-            localStorage.setItem("zedflow_current_user", staffName);
-            window.location.href = "index.html";
+            const btn = document.querySelector(".btn-login");
+            const username = document.getElementById("usernameInput").value.trim();
+            const password = document.getElementById("passwordInput").value.trim();
+
+            btn.disabled = true;
+            btn.textContent = "VERIFYING CREDENTIALS...";
+
+            try {
+                const res = await fetch(SHEET_API_URL, {
+                    method: "POST",
+                    body: JSON.stringify({ action: "login", username, password })
+                });
+                const data = await res.json();
+
+                if (data.status === "success") {
+                    localStorage.setItem("zedflow_current_user", data.username);
+                    localStorage.setItem("zedflow_user_role", data.role);
+                    window.location.href = "index.html";
+                } else {
+                    alert(data.message || "Invalid Username or Passkey.");
+                }
+            } catch (err) {
+                alert("Connection error: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "SIGN IN TO WORKSPACE";
+            }
         });
     </script>
+</body>
+
 </body>
 
 </html>
