@@ -35,7 +35,7 @@
             <form id="loginForm">
                 <div class="input-group">
                     <label for="usernameInput">STAFF USERNAME</label>
-                    <input type="text" id="usernameInput" placeholder="e.g. Matthew" autocomplete="username" required>
+                    <input type="text" id="usernameInput" placeholder="Enter username" autocomplete="username" required>
                 </div>
 
                 <div class="input-group">
@@ -52,7 +52,7 @@
         </section>
     </main>
 
-          <script src="supabase-config.js"></script>
+    <script src="supabase-config.js"></script>
     <script>
         document.getElementById("loginForm").addEventListener("submit", async function (e) {
             e.preventDefault();
@@ -65,14 +65,10 @@
 
             try {
                 const users = await supabaseFetch(`staff_users?username=ilike.${encodeURIComponent(username)}&select=*`);
-                const user = Array.isArray(users) ? users.at(0) : null;
+                const user = users[0];
 
-                if (!user) {
-                    alert("User not found in database. Check that Matthew is in staff_users.");
-                    return;
-                }
-                if (user.passkey !== password) {
-                    alert("Wrong passkey. Please check your spelling.");
+                if (!user || user.passkey !== password) {
+                    alert("Invalid Username or Passkey.");
                     return;
                 }
                 if (user.status !== "ACTIVE") {
