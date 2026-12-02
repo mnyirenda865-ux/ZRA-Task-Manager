@@ -1,7 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-    if (!localStorage.getItem("zedflow_current_user")) {
-    window.location.href = "login.html";
-}
 
     const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwXR0gA448GfV-R5M9oX_4LQepVMKd8gsX3wlmPCpiWzee4up7qCW__7F66heKnA66-/exec";
 
