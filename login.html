@@ -7,7 +7,7 @@
     <title>Sign In - Wilgrajo Realtors | Zedflow Systems</title>
     <link rel="stylesheet" href="login.css">
     <style>
-        .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+        .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; position: relative; z-index: 5; }
         .auth-tab { flex: 1; padding: 9px; border: 1.5px solid #cbd5e0; border-radius: 8px; background: #f8fafc; font-size: 12px; font-weight: 700; color: #4a5568; cursor: pointer; }
         .auth-tab.active { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
     </style>
@@ -49,8 +49,8 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="emailInput">WORK EMAIL</label>
-                    <input type="email" id="emailInput" placeholder="you@wilgrajorealtors.co.zm" autocomplete="email" required>
+                    <label for="emailInput">GMAIL ADDRESS</label>
+                    <input type="email" id="emailInput" placeholder="zedflowsystems@gmail.com" autocomplete="email" required>
                 </div>
 
                 <div class="input-group">
@@ -67,13 +67,22 @@
         </section>
     </main>
 
-    <script src="https://jsdelivr.net"></script>
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://gstatic.com";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDBayFvcXrDM4cx7pm16GD50Dg_160Q59M",
+            authDomain: "://firebaseapp.com",
+            projectId: "zra-task-manager",
+            storageBucket: "zra-task-manager.firebasestorage.app",
+            messagingSenderId: "173924652090",
+            appId: "1:173924652090:web:18b4da3dead05a0609d103"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
         const SUPER_ADMIN_EMAIL = "zedflowsystems@gmail.com";
-        const db = window.supabase.createClient(
-            "https://supabase.co",
-            "sb_publishable_G5AC9XEtyDw6dU6XIfWhfw_nlj-L6Sv"
-        );
 
         let authMode = "signin";
         const tabSignIn = document.getElementById("tabSignIn");
@@ -97,47 +106,34 @@
             submitBtn.textContent = "CREATE ACCOUNT & ENTER";
         });
 
-        document.getElementById("loginForm").addEventListener("submit", async function (e) {
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = document.getElementById("emailInput").value.trim().toLowerCase();
             const password = document.getElementById("passwordInput").value.trim();
-            const fullName = document.getElementById("fullNameInput").value.trim() || email.split("@");
+            const defaultName = email === SUPER_ADMIN_EMAIL ? "Matthew" : email.split("@").at(0);
+            const fullName = document.getElementById("fullNameInput").value.trim() || defaultName;
 
             submitBtn.disabled = true;
             submitBtn.textContent = authMode === "signup" ? "CREATING ACCOUNT..." : "SIGNING IN...";
 
             try {
+                let user;
                 if (authMode === "signup") {
-                    const assignedRole = (email === SUPER_ADMIN_EMAIL) ? "SUPER_ADMIN" : "VIEWER";
-                    const { data, error } = await db.auth.signUp({
-                        email,
-                        password,
-                        options: { data: { full_name: fullName, role: assignedRole } }
-                    });
-                    if (error) throw error;
-
-                    await db.from("staff_users").upsert([{
-                        username: fullName,
-                        passkey: email,
-                        role: assignedRole,
-                        status: "ACTIVE"
-                    }], { onConflict: "username" });
-
-                    localStorage.setItem("zedflow_current_user", fullName);
-                    localStorage.setItem("zedflow_user_role", assignedRole);
-                    window.location.href = "index.html";
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    user = cred.user;
+                    await updateProfile(user, { displayName: fullName });
                 } else {
-                    const { data, error } = await db.auth.signInWithPassword({ email, password });
-                    if (error) throw error;
-
-                    const meta = data.user.user_metadata || {};
-                    const role = (email === SUPER_ADMIN_EMAIL) ? "SUPER_ADMIN" : (meta.role || "VIEWER");
-                    const displayName = meta.full_name || (email === SUPER_ADMIN_EMAIL ? "Matthew" : email.split("@"));
-
-                    localStorage.setItem("zedflow_current_user", displayName);
-                    localStorage.setItem("zedflow_user_role", role);
-                    window.location.href = "index.html";
+                    const cred = await signInWithEmailAndPassword(auth, email, password);
+                    user = cred.user;
                 }
+
+                const role = (email === SUPER_ADMIN_EMAIL) ? "SUPER_ADMIN" : "VIEWER";
+                const displayName = user.displayName || fullName;
+
+                localStorage.setItem("zedflow_current_user", displayName);
+                localStorage.setItem("zedflow_user_email", email);
+                localStorage.setItem("zedflow_user_role", role);
+                window.location.href = "index.html";
             } catch (err) {
                 alert(err.message);
             } finally {
