@@ -7,8 +7,11 @@
     <title>Sign In - Wilgrajo Realtors | Zedflow Systems</title>
     <link rel="stylesheet" href="login.css">
     <style>
-        .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; position: relative; z-index: 5; }
-        .auth-tab { flex: 1; padding: 9px; border: 1.5px solid #cbd5e0; border-radius: 8px; background: #f8fafc; font-size: 12px; font-weight: 700; color: #4a5568; cursor: pointer; }
+        .ambient-sky, .wind-gust, .wind-line, .leaf { pointer-events: none !important; }
+        .login-stage { position: relative; z-index: 20 !important; }
+        .login-card { position: relative; z-index: 30 !important; }
+        .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; position: relative; z-index: 40; }
+        .auth-tab { flex: 1; padding: 10px; border: 1.5px solid #cbd5e0; border-radius: 8px; background: #f8fafc; font-size: 12px; font-weight: 700; color: #4a5568; cursor: pointer; }
         .auth-tab.active { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
     </style>
 </head>
@@ -45,7 +48,7 @@
             <form id="loginForm">
                 <div class="input-group" id="nameGroup" style="display:none;">
                     <label for="fullNameInput">FULL NAME</label>
-                    <input type="text" id="fullNameInput" placeholder="e.g. Matthew Nyirenda">
+                    <input type="text" id="fullNameInput" placeholder="Super Admin">
                 </div>
 
                 <div class="input-group">
@@ -73,7 +76,7 @@
 
         const firebaseConfig = {
             apiKey: "AIzaSyDBayFvcXrDM4cx7pm16GD50Dg_160Q59M",
-            authDomain: "://firebaseapp.com",
+            authDomain: "zra-task-manager.firebaseapp.com",
             projectId: "zra-task-manager",
             storageBucket: "zra-task-manager.firebasestorage.app",
             messagingSenderId: "173924652090",
@@ -110,7 +113,7 @@
             e.preventDefault();
             const email = document.getElementById("emailInput").value.trim().toLowerCase();
             const password = document.getElementById("passwordInput").value.trim();
-            const defaultName = email === SUPER_ADMIN_EMAIL ? "Matthew" : email.split("@").at(0);
+            const defaultName = email === SUPER_ADMIN_EMAIL ? "Super Admin" : email.split("@").at(0);
             const fullName = document.getElementById("fullNameInput").value.trim() || defaultName;
 
             submitBtn.disabled = true;
