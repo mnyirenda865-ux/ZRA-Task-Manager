@@ -2,14 +2,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDBayFvcXrDM4cx7pm16GD50Dg_160Q59M",
-    authDomain: "zra-task-manager.firebaseapp.com",
-    projectId: "zra-task-manager",
-    storageBucket: "zra-task-manager.firebasestorage.app",
-    messagingSenderId: "173924652090",
-    appId: "1:173924652090:web:18b4da3dead05a0609d103"
+     apiKey: "AIzaSyDBayFvcXrDM4cx7pm16GD50Dg_l6OQ59M",
+  authDomain: "zra-task-manager.firebaseapp.com",
+  projectId: "zra-task-manager",
+  storageBucket: "zra-task-manager.firebasestorage.app",
+  messagingSenderId: "173924652090",
+  appId: "1:173924652090:web:18b4da3daad05a0609d103"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
