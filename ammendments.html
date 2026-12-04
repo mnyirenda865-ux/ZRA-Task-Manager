@@ -5,13 +5,17 @@
     <title>Ammendments Form - Wilgrajo Realtors</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="ammendments.css">
+    <style>html { visibility: hidden; }</style>
 </head>
 <body>
     <div class="container">
         <header>
             <a href="index.html" class="back-link">← Dashboard</a>
             <img src="logo.png" alt="Company Logo">
-            <div class="user-area">👤 Matthew</div>
+            <div class="user-area">
+                👤 <span id="userName"></span>
+                <button type="button" id="logoutBtn" style="font-size:12px; padding:4px 10px; margin-left:8px;">Log out</button>
+            </div>
         </header>
         <main class="forms-wrapper">
             <div class="gform-card gform-title-card">
@@ -37,10 +41,10 @@
                 </div>
                 <div class="gform-card">
                     <label class="gform-question" for="inputSeller">Seller Name <span class="req">*</span></label>
-                    <input type="text" class="gform-underline-input" id="inputSeller" placeholder="Your answer">
+                    <input type="text" class="gform-underline-input" id="inputSeller" placeholder="Your answer" required>
                     <div style="margin-top:20px;">
                         <label class="gform-question" for="inputBuyer">Buyer Name <span class="req">*</span></label>
-                        <input type="text" class="gform-underline-input" id="inputBuyer" placeholder="Your answer">
+                        <input type="text" class="gform-underline-input" id="inputBuyer" placeholder="Your answer" required>
                     </div>
                 </div>
                 <div class="gform-card">
@@ -119,8 +123,9 @@
             </form>
         </main>
     </div>
-    <script src="https://cloudflare.com"></script>
-    <script src="https://jsdelivr.net"></script>
-    <script src="ammendments.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script type="module" src="auth-guard.js"></script>
+    <script type="module" src="ammendments.js"></script>
 </body>
 </html>
