@@ -1,7 +1,6 @@
+import { callApi } from "./api.js";
+
 document.addEventListener("DOMContentLoaded", () => {
-
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwXR0gA448GfV-R5M9oX_4LQepVMKd8gsX3wlmPCpiWzee4up7qCW__7F66heKnA66-/exec";
-
     // 1. Portals Dropdown Logic
     const newPropertyBtn = document.getElementById("newPropertyBtn");
     const newPropertyMenu = document.getElementById("newPropertyMenu");
@@ -77,11 +76,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 3. Hydrate Exact Stage Counts from Live Sandbox Sheet
-    async function loadSummaryCounts() {
-        if (!SHEET_API_URL) return;
+       async function loadSummaryCounts() {
         try {
-            const res = await fetch(`${SHEET_API_URL}?action=summary`);
-            const stageCounts = await res.json();
+            const stageCounts = await callApi("summary");
+            if (!stageCounts || stageCounts.status === "error") {
+                throw new Error((stageCounts && stageCounts.message) || "Unexpected response.");
+            }
 
             document.querySelectorAll("[data-stage]").forEach(el => {
                 const stageKey = el.getAttribute("data-stage");
