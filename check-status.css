@@ -168,3 +168,11 @@ button.btn-search-clear:hover {
     font-weight: bold;
     font-size: 12px;
 }
+@media (max-width: 760px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+    .results-card {
+        overflow-x: auto;
+    }
+}
