@@ -6,6 +6,7 @@
     <title>View Files - Wilgrajo Realtors</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="files.css">
+    <style>html { visibility: hidden; }</style>
 </head>
 
 <body>
@@ -14,7 +15,8 @@
             <a href="index.html" class="back-link">← Dashboard</a>
             <img src="logo.png" alt="Company Logo">
             <div class="user-area">
-                👤 Matthew
+                👤 <span id="userName"></span>
+                <button type="button" id="logoutBtn" style="font-size:12px; padding:4px 10px; margin-left:8px;">Log out</button>
             </div>
         </header>
 
@@ -35,8 +37,7 @@
             <section class="files-card">
                 <div id="filesTableContainer">
                     <div class="empty-sheet-state">
-                        <p><strong>Sheet Connection Pending:</strong> Live property folders will populate here once your dummy Google Sheet endpoint is linked in <code>files.js</code>.</p>
-                        <p class="hint-text">Click <strong>"Preview Folder UI"</strong> above to inspect how clicking a Deed Number opens its PDF folder.</p>
+                        <p><strong>Loading properties...</strong></p>
                     </div>
                 </div>
             </section>
@@ -63,7 +64,8 @@
         </div>
     </div>
 
-    <script src="files.js"></script>
+    <script type="module" src="auth-guard.js"></script>
+    <script type="module" src="files.js"></script>
 </body>
 
 </html>

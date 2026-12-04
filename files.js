@@ -1,6 +1,6 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwXR0gA448GfV-R5M9oX_4LQepVMKd8gsX3wlmPCpiWzee4up7qCW__7F66heKnA66-/exec";
+import { callApi, viewPdf } from "./api.js";
 
+document.addEventListener("DOMContentLoaded", () => {
     const tableContainer = document.getElementById("filesTableContainer");
     const quickFilterInput = document.getElementById("quickFilterInput");
     const previewLayoutBtn = document.getElementById("previewLayoutBtn");
@@ -14,39 +14,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentRecords = [];
 
-    const uiPreviewStructure = [
-        {
-            deedNum: "[Click to Preview 3-Stage PDF Folder]",
-            seller: "—",
-            buyer: "—",
-            status: "—",
-            progress: "",
-            groundRentInvoice: "—",
-            consentCaseNum: "—",
-            pttType: "—",
-            lastUpdated: "—",
-            pdfs: {
-                stage1: [
-                    { name: "Certificate of Title", url: null },
-                    { name: "Certified Color NRC / Permit", url: null },
-                    { name: "Signed Contract of Sale", url: null },
-                    { name: "Ground Rent Receipt", url: null },
-                    { name: "Company / ZDA / Trust Docs", url: null },
-                    { name: "Consent Certificate", url: null }
-                ],
-                stage2: [
-                    { name: "ZRA Registration & TPIN", url: null },
-                    { name: "Property Assessment & PRN", url: null },
-                    { name: "PTTCC Issued", url: null }
-                ],
-                stage3: [
-                    { name: "Drafted Deed of Assignment", url: null },
-                    { name: "Deed of Mortgage / Release", url: null },
-                    { name: "Final Certificate of Title", url: null }
-                ]
-            }
-        }
-    ];
+    // The demo button is no longer needed now that live data loads
+    if (previewLayoutBtn) previewLayoutBtn.remove();
+
+    function esc(s) {
+        return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+    }
+
+    function safePercent(p) {
+        const n = parseFloat(String(p || "").replace("%", ""));
+        if (isNaN(n)) return null;
+        return Math.max(0, Math.min(100, n));
+    }
 
     function renderTable(records) {
         if (!records || records.length === 0) {
@@ -70,27 +51,28 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
 
         records.forEach((row, index) => {
+            const pct = safePercent(row.progress);
             html += `
                 <tr>
                     <td>
                         <button type="button" class="deed-link" data-index="${index}">
-                             ${row.deedNum}
+                            ${esc(row.deedNum)}
                         </button>
                     </td>
-                    <td>${row.seller || "—"}</td>
-                    <td>${row.buyer || "—"}</td>
-                    <td><strong>${row.status || "—"}</strong></td>
+                    <td>${esc(row.seller) || "—"}</td>
+                    <td>${esc(row.buyer) || "—"}</td>
+                    <td><strong>${esc(row.status) || "—"}</strong></td>
                     <td>
-                        ${row.progress ? `
+                        ${pct !== null ? `
                             <div class="progress-wrap">
                                 <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="width: ${row.progress};"></div>
+                                    <div class="progress-bar-fill" style="width: ${pct}%;"></div>
                                 </div>
-                                <span>${row.progress}</span>
+                                <span>${esc(row.progress)}</span>
                             </div>
                         ` : `<span>—</span>`}
                     </td>
-                    <td>${row.lastUpdated || "—"}</td>
+                    <td>${esc(row.lastUpdated) || "—"}</td>
                 </tr>
             `;
         });
@@ -98,10 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
         html += `</tbody></table>`;
         tableContainer.innerHTML = html;
 
-        document.querySelectorAll(".deed-link").forEach(btn => {
+        tableContainer.querySelectorAll(".deed-link").forEach(btn => {
             btn.addEventListener("click", () => {
-                const record = records[btn.getAttribute("data-index")];
-                openPdfFolderModal(record);
+                const record = records[Number(btn.getAttribute("data-index"))];
+                if (record) openPdfFolderModal(record);
             });
         });
     }
@@ -113,28 +95,30 @@ document.addEventListener("DOMContentLoaded", () => {
         folderMetaStrip.innerHTML = `
             <div class="meta-item">
                 <span>GROUND RENT INVOICE #</span>
-                <strong>${record.groundRentInvoice || "—"}</strong>
+                <strong>${esc(record.groundRentInvoice) || "—"}</strong>
             </div>
             <div class="meta-item">
                 <span>CONSENT CASE #</span>
-                <strong>${record.consentCaseNum || "—"}</strong>
+                <strong>${esc(record.consentCaseNum) || "—"}</strong>
             </div>
             <div class="meta-item">
                 <span>PTT CATEGORY</span>
-                <strong>${record.pttType || "—"}</strong>
+                <strong>${esc(record.pttType) || "—"}</strong>
             </div>
             <div class="meta-item">
                 <span>OVERALL PROGRESS</span>
-                <strong>${record.status && record.status !== "—" ? `${record.status} (${record.progress || "0%"})` : "—"}</strong>
+                <strong>${record.status ? esc(`${record.status} (${record.progress || "0%"})`) : "—"}</strong>
             </div>
         `;
 
+        const pdfs = record.pdfs || { stage1: [], stage2: [], stage3: [] };
+
         const buildDocList = (docs) => {
-            return docs.map(doc => `
+            return (docs || []).map(doc => `
                 <div class="doc-item">
-                    <span>${doc.name}</span>
-                    ${doc.url
-                        ? `<a href="${doc.url}" target="_blank" class="doc-pdf-link">View PDF</a>`
+                    <span>${esc(doc.name)}</span>
+                    ${doc.available
+                        ? `<button type="button" class="doc-pdf-link" data-deed="${esc(record.deedNum)}" data-slot="${esc(doc.name)}">View PDF</button>`
                         : `<span class="doc-pending">Pending</span>`
                     }
                 </div>
@@ -144,17 +128,31 @@ document.addEventListener("DOMContentLoaded", () => {
         folderStagesGrid.innerHTML = `
             <div class="stage-column">
                 <h4>Stage 1: Initial & Consent</h4>
-                ${buildDocList(record.pdfs.stage1)}
+                ${buildDocList(pdfs.stage1)}
             </div>
             <div class="stage-column">
                 <h4>Stage 2: PTT & ZRA</h4>
-                ${buildDocList(record.pdfs.stage2)}
+                ${buildDocList(pdfs.stage2)}
             </div>
             <div class="stage-column">
                 <h4>Stage 3: Deed & Title</h4>
-                ${buildDocList(record.pdfs.stage3)}
+                ${buildDocList(pdfs.stage3)}
             </div>
         `;
+
+        folderStagesGrid.querySelectorAll(".doc-pdf-link").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                const originalText = btn.textContent;
+                btn.textContent = "Opening...";
+                btn.disabled = true;
+                try {
+                    await viewPdf(btn.dataset.deed, btn.dataset.slot);
+                } finally {
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            });
+        });
 
         folderModalOverlay.classList.add("open");
     }
@@ -179,28 +177,23 @@ document.addEventListener("DOMContentLoaded", () => {
         renderTable(filtered);
     });
 
-    previewLayoutBtn.addEventListener("click", () => {
-        currentRecords = uiPreviewStructure;
-        renderTable(currentRecords);
-    });
-
     async function loadLiveSheetFiles() {
-        if (!SHEET_API_URL) return;
         try {
-            const res = await fetch(`${SHEET_API_URL}?action=records`);
-            currentRecords = await res.json();
+            const data = await callApi("records");
+            if (!Array.isArray(data)) {
+                throw new Error((data && data.message) || "Unexpected response from the server.");
+            }
+            currentRecords = data;
             renderTable(currentRecords);
 
             const urlParams = new URLSearchParams(window.location.search);
             const requestedDeed = urlParams.get("deed");
             if (requestedDeed && currentRecords.length > 0) {
                 const target = currentRecords.find(r => (r.deedNum || "").toLowerCase() === requestedDeed.toLowerCase());
-                if (target) {
-                    openPdfFolderModal(target);
-                }
+                if (target) openPdfFolderModal(target);
             }
         } catch (err) {
-            tableContainer.innerHTML = `<div class="empty-sheet-state"><p style="color:#c62828;">Error loading sheet files: ${err.message}</p></div>`;
+            tableContainer.innerHTML = `<div class="empty-sheet-state"><p style="color:#c62828;">Error loading sheet files: ${esc(err.message)}</p></div>`;
         }
     }
 

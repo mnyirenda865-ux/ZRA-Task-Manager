@@ -320,3 +320,39 @@ button.close-modal-btn:hover {
     font-style: italic;
     font-size: 11px;
 }
+/* View PDF buttons (replace the old link style) */
+button.doc-pdf-link {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand-red);
+    background-color: #fff5f5;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid #fed7d7;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+button.doc-pdf-link:hover {
+    background-color: var(--brand-red);
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+}
+
+button.doc-pdf-link:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Optional: stack columns on small screens */
+@media (max-width: 760px) {
+    .folder-stages-grid,
+    .folder-meta-strip {
+        grid-template-columns: 1fr;
+    }
+    .files-controls input {
+        width: 100%;
+    }
+}
