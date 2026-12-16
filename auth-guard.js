@@ -1,15 +1,8 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { firebaseConfig } from "./firebase-config.js";
 
-const firebaseConfig = {
-     apiKey: "AIzaSyDBayFvcXrDM4cx7pm16GD50Dg_l6OQ59M",
-  authDomain: "zra-task-manager.firebaseapp.com",
-  projectId: "zra-task-manager",
-  storageBucket: "zra-task-manager.firebasestorage.app",
-  messagingSenderId: "173924652090",
-  appId: "1:173924652090:web:18b4da3daad05a0609d103"
-};
-const app = initializeApp(firebaseConfig);
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 onAuthStateChanged(auth, (user) => {
@@ -29,6 +22,9 @@ const logoutBtn = document.getElementById("logoutBtn");
 if (logoutBtn) {
     logoutBtn.addEventListener("click", async () => {
         await signOut(auth);
+        localStorage.removeItem("zedflow_current_user");
+        localStorage.removeItem("zedflow_user_email");
+        localStorage.removeItem("zedflow_user_role");
         window.location.replace("login.html");
     });
 }
