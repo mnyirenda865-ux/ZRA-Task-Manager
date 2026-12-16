@@ -1,16 +1,6 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-const firebaseConfig = {
-    apiKey: "AIzaSyDBayFvcXrDM4cx7pm16GD50Dg_l6OQ59M",
-    authDomain: "zra-task-manager.firebaseapp.com",
-    projectId: "zra-task-manager",
-    storageBucket: "zra-task-manager.firebasestorage.app",
-    messagingSenderId: "173924652090",
-    appId: "1:173924652090:web:18b4da3daad05a0609d103"
-};
-
-const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwXR0gA448GfV-R5M9oX_4LQepVMKd8gsX3wlmPCpiWzee4up7qCW__7F66heKnA66-/exec";
+import { firebaseConfig, SHEET_API_URL } from "./firebase-config.js";
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const auth = getAuth(app);
