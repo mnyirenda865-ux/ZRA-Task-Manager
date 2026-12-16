@@ -1,6 +1,6 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwXR0gA448GfV-R5M9oX_4LQepVMKd8gsX3wlmPCpiWzee4up7qCW__7F66heKnA66-/exec";
+import { callApi } from "./api.js";
 
+document.addEventListener("DOMContentLoaded", () => {
     const refreshDashBtn = document.getElementById("refreshDashBtn");
     const totalFilesCount = document.getElementById("totalFilesCount");
     const dashSyncStatus = document.getElementById("dashSyncStatus");
@@ -21,13 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
         "File Closed"
     ];
 
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[c]));
+    }
+
     async function loadDashboardData() {
+        refreshDashBtn.disabled = true;
         dashSyncStatus.style.color = "#718096";
         dashSyncStatus.textContent = "Syncing with Google Sheet...";
 
         try {
-            const res = await fetch(`${SHEET_API_URL}?action=summary`);
-            const stageCounts = await res.json();
+            const stageCounts = await callApi("summary");
+            if (!stageCounts || stageCounts.status === "error") {
+                throw new Error((stageCounts && stageCounts.message) || "Unexpected response from the server.");
+            }
 
             let total = 0;
             let maxCount = 0;
@@ -46,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
             totalFilesCount.textContent = total;
             dashSyncStatus.textContent = `Live • Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
 
-            // Render clean native horizontal bar chart (no external Chart.js needed)
+            // Native horizontal bar chart (no external chart library needed)
             let barsHTML = `<div style="width: 100%; display: flex; flex-direction: column; gap: 11px;">`;
 
             stageOrder.forEach(stage => {
@@ -55,8 +64,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 barsHTML += `
                     <div style="display: flex; align-items: center; gap: 12px; font-size: 12px;">
-                        <div style="width: 185px; text-align: right; color: #4a5568; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${stage}">
-                            ${stage}
+                        <div style="width: 185px; text-align: right; color: #4a5568; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${esc(stage)}">
+                            ${esc(stage)}
                         </div>
                         <div style="flex: 1; background-color: #edf2f7; height: 18px; border-radius: 4px; overflow: hidden;">
                             <div style="width: ${widthPercent}%; height: 100%; background-color: ${count > 0 ? '#2e7d32' : 'transparent'}; transition: width 0.4s ease; border-radius: 4px;"></div>
@@ -74,6 +83,8 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (err) {
             dashSyncStatus.style.color = "#c62828";
             dashSyncStatus.textContent = `Sync error: ${err.message}`;
+        } finally {
+            refreshDashBtn.disabled = false;
         }
     }
 
