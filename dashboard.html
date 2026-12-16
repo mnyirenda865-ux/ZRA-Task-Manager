@@ -6,8 +6,7 @@
     <title>Task Overview Dashboard - Wilgrajo Realtors</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="dashboard.css">
-    <!-- Chart.js CDN for rendering the live Task Overview chart once Sheet connects -->
-    <script src="https://jsdelivr.net"></script>
+    <style>html { visibility: hidden; }</style>
 </head>
 
 <body>
@@ -16,7 +15,8 @@
             <a href="index.html" class="back-link">← Home</a>
             <img src="logo.png" alt="Company Logo">
             <div class="user-area">
-                👤 Matthew
+                👤 <span id="userName"></span>
+                <button type="button" id="logoutBtn" style="font-size:12px; padding:4px 10px; margin-left:8px;">Log out</button>
             </div>
         </header>
 
@@ -67,22 +67,21 @@
                 <section class="dash-card chart-card">
                     <div class="dash-card-header">
                         <h3>TASK OVERVIEW CHART</h3>
-                        <span class="sync-status" id="dashSyncStatus">Waiting for Sheet connection</span>
+                        <span class="sync-status" id="dashSyncStatus">Loading...</span>
                     </div>
 
                     <div class="chart-wrapper" id="chartWrapper">
                         <div class="chart-empty-notice" id="chartEmptyNotice">
-                            <p><strong>No Live Sheet Connected Yet</strong></p>
-                            <span>The Task Overview chart will render automatically once your dummy/live Google Sheet endpoint is linked in <code>dashboard.js</code>.</span>
+                            <p><strong>Loading live data...</strong></p>
                         </div>
-                        <canvas id="taskOverviewChart" style="display: none;"></canvas>
                     </div>
                 </section>
             </div>
         </main>
     </div>
 
-    <script src="dashboard.js"></script>
+    <script type="module" src="auth-guard.js"></script>
+    <script type="module" src="dashboard.js"></script>
 </body>
 
 </html>
