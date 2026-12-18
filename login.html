@@ -10,9 +10,6 @@
         .ambient-sky, .wind-gust, .wind-line, .leaf { pointer-events: none !important; }
         .login-stage { position: relative; z-index: 20 !important; }
         .login-card { position: relative; z-index: 30 !important; }
-        .auth-tabs { display: flex; gap: 8px; margin-bottom: 18px; position: relative; z-index: 40; }
-        .auth-tab { flex: 1; padding: 10px; border: 1.5px solid #cbd5e0; border-radius: 8px; background: #f8fafc; font-size: 12px; font-weight: 700; color: #4a5568; cursor: pointer; }
-        .auth-tab.active { border-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
     </style>
 </head>
 
@@ -40,17 +37,7 @@
             <h1>ZRA Task Manager</h1>
             <p class="subtitle">Conveyancing & Property Transfer Portal</p>
 
-            <div class="auth-tabs">
-                <button type="button" class="auth-tab active" id="tabSignIn">SIGN IN</button>
-                <button type="button" class="auth-tab" id="tabSignUp">CREATE ACCOUNT</button>
-            </div>
-
             <form id="loginForm">
-                <div class="input-group" id="nameGroup" style="display:none;">
-                    <label for="fullNameInput">FULL NAME</label>
-                    <input type="text" id="fullNameInput" placeholder="Super Admin">
-                </div>
-
                 <div class="input-group">
                     <label for="emailInput">GMAIL ADDRESS</label>
                     <input type="email" id="emailInput" placeholder="zedflowsystems@gmail.com" autocomplete="email" required>
@@ -72,68 +59,44 @@
 
     <script type="module">
         import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         import { firebaseConfig } from "./firebase-config.js";
 
         const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const SUPER_ADMIN_EMAIL = "zedflowsystems@gmail.com";
-
-        let authMode = "signin";
-        const tabSignIn = document.getElementById("tabSignIn");
-        const tabSignUp = document.getElementById("tabSignUp");
-        const nameGroup = document.getElementById("nameGroup");
         const submitBtn = document.getElementById("submitBtn");
-
-        tabSignIn.addEventListener("click", () => {
-            authMode = "signin";
-            tabSignIn.classList.add("active");
-            tabSignUp.classList.remove("active");
-            nameGroup.style.display = "none";
-            submitBtn.textContent = "SIGN IN TO WORKSPACE";
-        });
-
-        tabSignUp.addEventListener("click", () => {
-            authMode = "signup";
-            tabSignUp.classList.add("active");
-            tabSignIn.classList.remove("active");
-            nameGroup.style.display = "block";
-            submitBtn.textContent = "CREATE ACCOUNT & ENTER";
-        });
 
         document.getElementById("loginForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = document.getElementById("emailInput").value.trim().toLowerCase();
-            const password = document.getElementById("passwordInput").value.trim();
-            const defaultName = email === SUPER_ADMIN_EMAIL ? "Super Admin" : email.split("@").at(0);
-            const fullName = document.getElementById("fullNameInput").value.trim() || defaultName;
+            const password = document.getElementById("passwordInput").value;
 
             submitBtn.disabled = true;
-            submitBtn.textContent = authMode === "signup" ? "CREATING ACCOUNT..." : "SIGNING IN...";
+            submitBtn.textContent = "SIGNING IN...";
 
             try {
-                let user;
-                if (authMode === "signup") {
-                    const cred = await createUserWithEmailAndPassword(auth, email, password);
-                    user = cred.user;
-                    await updateProfile(user, { displayName: fullName });
-                } else {
-                    const cred = await signInWithEmailAndPassword(auth, email, password);
-                    user = cred.user;
-                }
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                const user = cred.user;
 
                 const role = (email === SUPER_ADMIN_EMAIL) ? "SUPER_ADMIN" : "VIEWER";
-                const displayName = user.displayName || fullName;
+                const displayName = user.displayName || email.split("@")[0];
 
                 localStorage.setItem("zedflow_current_user", displayName);
                 localStorage.setItem("zedflow_user_email", email);
                 localStorage.setItem("zedflow_user_role", role);
                 window.location.href = "index.html";
             } catch (err) {
-                alert(err.message);
+                const code = err && err.code ? err.code : "";
+                const friendly = (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found")
+                    ? "Incorrect email or password."
+                    : code === "auth/too-many-requests"
+                    ? "Too many attempts. Please wait a few minutes and try again."
+                    : "Sign-in failed. Please try again.";
+                alert(friendly);
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = authMode === "signup" ? "CREATE ACCOUNT & ENTER" : "SIGN IN TO WORKSPACE";
+                submitBtn.textContent = "SIGN IN TO WORKSPACE";
             }
         });
     </script>
